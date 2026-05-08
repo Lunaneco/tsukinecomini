@@ -1,5 +1,5 @@
 {
-  "name": "tsukineko-rpg",
+  "name": "tsukineco",
   "version": "1.0.0",
   "description": "Tsukineko Desktop RPG Mascot",
   "main": "main.js",
@@ -8,17 +8,19 @@
     "build": "electron-builder --mac"
   },
   "author": "Yuki",
-  "license": "ISC",
+  "license": "MIT",
   "devDependencies": {
     "electron": "^30.0.0",
     "electron-builder": "^24.13.3"
   },
   "build": {
-    "appId": "com.yuki.tsukinekorpg",
-    "productName": "ツキネコRPG",
+    "appId": "com.yuki.tsukineco",
+    "productName": "tsukineco",
     "mac": {
-      "target": "dmg",
-      "icon": "tsukinecomini.png"
+      "target": "dmg"
+    },
+    "directories": {
+      "output": "dist"
     }
   }
 }
