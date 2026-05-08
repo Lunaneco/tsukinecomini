@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ツキネコRPG</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- マスコット本体（ドラッグ対象） -->
+  <div id="draggable-mascot">
+
+    <!-- 吹き出し -->
+    <div id="speech-bubble" class="hidden">
+      <!-- モード確認画面 -->
+      <div id="mode-select-area">
+        <div class="bubble-text">探索モードにする？</div>
+        <div class="bubble-buttons">
+          <button class="field-btn" id="btn-mode-yes">はい</button>
+          <button class="field-btn" id="btn-mode-no">いいえ</button>
+        </div>
+      </div>
+
+      <!-- 探索メニュー画面 -->
+      <div id="explore-menu-area" class="hidden">
+        <div class="bubble-text">どうする？</div>
+        <div class="bubble-buttons">
+          <button class="field-btn" id="btn-fieldA">🌿 草原 <span class="field-lv">Lv.1〜</span></button>
+          <button class="field-btn" id="btn-fieldB">🦇 洞窟 <span class="field-lv">Lv.5〜</span></button>
+          <button class="field-btn" id="btn-fieldC">🐉 遺跡 <span class="field-lv">Lv.10〜</span></button>
+          <button class="shop-trigger-btn" id="btn-open-shop">🛒 ショップ</button>
+          <button class="shop-trigger-btn" style="border-color: #4a9eff; color: #4a9eff; background: rgba(74, 158, 255, 0.15);" id="btn-open-status">📋 ステータス</button>
+          <button id="btn-cancel">もどる</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- キャラ描画キャンバス（HUDも内部描画） -->
+    <canvas id="mascot-canvas"></canvas>
+
+  </div>
+
+  <!-- ショップモーダル -->
+  <div id="shop-modal" class="hidden">
+    <h3>🛒 月音子の道具屋</h3>
+    <div class="shop-gold-row">所持金: <span id="shop-gold-val">0</span> G</div>
+    <div id="shop-item-list" class="shop-list"></div>
+    <button id="shop-close-btn">店を出る</button>
+  </div>
+
+  <!-- ステータスモーダル -->
+  <div id="status-modal" class="hidden">
+    <h3>📋 月音子のステータス</h3>
+    <div class="stat-row">
+      <span>Lv: <span class="stat-val" id="st-lv-exp">1 (0/80)</span></span>
+      <span>Gold: <span class="stat-val" id="st-gold">0</span></span>
+    </div>
+    <div class="stat-row">
+      <span>HP: <span class="stat-val" id="st-hp">50/50</span></span>
+      <span>ATK: <span class="stat-val" id="st-atk">8</span> &nbsp;DEF: <span class="stat-val" id="st-def">3</span></span>
+    </div>
+
+    <div class="stat-section-title">所持アイテム・装備</div>
+    <div class="item-list" id="st-items">なし</div>
+    <div id="equip-btn-area"></div>
+  </div>
+
+  <!-- レベルアップバナー -->
+  <div id="levelup-banner" class="hidden"></div>
+
+  <!-- 全滅メッセージ -->
+  <div id="defeat-overlay" class="hidden">
+    <div id="defeat-box">
+      <div id="defeat-title">💀 やられた…</div>
+      <div id="defeat-msg">アイテムをすべて失った</div>
+      <button id="defeat-ok">拠点へ戻る</button>
+    </div>
+  </div>
+
+  <script>
+    // Electron Mock（ブラウザプレビュー用）
+    if (typeof require === 'undefined') {
+      window.require = function (module) {
+        if (module === 'electron') {
+          return {
+            ipcRenderer: {
+              sendSync: (ch) => {
+                if (ch === 'get-window-pos') {
+                  const r = document.getElementById('draggable-mascot').getBoundingClientRect();
+                  return [r.left, r.top];
+                }
+              },
+              send: (ch, data) => {
+                if (ch === 'set-window-pos') {
+                  const el = document.getElementById('draggable-mascot');
+                  el.style.left = data.x + 'px';
+                  el.style.top  = data.y + 'px';
+                }
+              }
+            }
+          }
+        };
+      }
+    };
+  </script>
+  <script src="renderer.js?v=rpg3"></script>
+</body>
+</html>
