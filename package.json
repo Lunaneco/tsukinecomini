@@ -17,7 +17,11 @@
     "appId": "com.yuki.tsukineco",
     "productName": "tsukineco",
     "mac": {
-      "target": "dmg"
+      "target": "dmg",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.inherit.plist"
     },
     "directories": {
       "output": "dist"
